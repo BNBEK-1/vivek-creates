@@ -145,3 +145,43 @@ WebKit file selection mein local blob read dikh raha tha. Reader ab bounded byte
 
 Added FRONTEND_AUDIT, TEST_REPORT, SECURITY_REVIEW, PERFORMANCE_REPORT and PHASE_2_READINESS. No service, parser, scoring or generation was implemented. Local development URL returned HTTP 200. Evidence is local under designs/screenshots/phase-1d.
 Final Home Lighthouse medians were 99 performance, 100 accessibility, 100 best practices and 92 SEO. Decision recorded in PHASE_2_READINESS.md. Phase 1D stops here.
+
+## Phase 2 | Local document extraction
+
+- Created local baseline commit `chore: baseline commit through audited Phase 1D` on `main` (zero remote push).
+- Added [PHASE_2_PLAN.md](PHASE_2_PLAN.md) locking resource budgets (`5 MB`, `10 pages`, `100,000 chars`, `40 sections`, `200 entries/section`, `10 s timeout`), CSP/privacy guardrails, and dependency choices.
+- Added `src/features/resume-parser/extraction.ts` (contracts, fixed error messages, sample-rejection guard, text normalization) and `sections.ts` (deterministic section detection with character-offset `Evidence` ranges).
+- Extended `docx.ts` with optional `onDocumentXml` callback and `ProtectedDocxError` to reuse existing ZIP/XML checks without adding dependencies. Added `docxExtract.ts` for bounded plain-text extraction with table reading-order warnings.
+- Installed exact `pdfjs-dist@6.5.438` (`Apache-2.0`, `--ignore-scripts`, `0` audit vulnerabilities) and added lazy-loaded `pdfExtract.ts` with eval/fetch/logging disabled, page/char limits, `protected` and `scanned` classification, and `loadingTask.destroy()` cleanup.
+- Added `extract.ts` unified pipeline (`assertPersonalResume` → bounded `FileReader` → PDF/DOCX → `detectSections`) and opt-in `ExtractedPreview.tsx` wired after personal-file validation in `ResumeWorkspace.tsx` (plain-text rendering, cancel, clear, reset, `pagehide` cleanup).
+- Added unit tests (`sections.test.ts`, `docxExtract.test.ts`, `pdfExtract.test.ts`) and Playwright tests (`tests/e2e/extraction.spec.ts`) covering DOCX/PDF extraction, literal HTML rendering, privacy checks, scanned PDF detection, and cleanup.
+
+## Phase 2 follow-up and Phase 3 local keyword comparison
+
+Continued from local Git baseline adce1a7 plus the uncommitted extraction work. The writable project is a separate working copy. The OneDrive original was not modified.
+
+- Moved extraction and section detection into a disposable worker. Only bytes and format cross the input boundary. Reading and parsing each have their own 10-second timeout. Abort, reset and page hide terminate active parsing.
+- Fixed the section limit and duplicate overflow warnings. Preserve uppercase skills in Skills and handle inherited object names as text.
+- Personal flow now compares a pasted description with extracted entries on device. Expand terms to inspect both excerpts. No score weights, external research, AI or personal export enabled. See ATS_SCORING.md for limitations.
+- Verified lint, formatting, 68 unit tests, strict TypeScript and production build. The default Playwright preview teardown hung on this Windows host. With an isolated Vite preview and the same tests, all 55 Chromium scenarios passed. All 3 extraction scenarios passed on WebKit. Firefox closed before page creation with a Windows registry error, so Firefox is unverified.
+- Next work includes testing Firefox outside this restricted host, refining ambiguous keywords and confirming any numeric rubric before adding scores.
+
+## Phase 2.5
+
+### Workspace recovery
+
+Compared both Git histories and nonignored project inventories before editing. Both had the same Phase 1D parent and 94 tracked files. The older tree had 5 modified and 11 untracked paths. The primary had 10 modified and 15 untracked paths. Twelve files differed between trees. Older variants remain available in the original directory. Kept the primary parser, module worker, comparison UI, tests, manifest and lock. See [handoff](../PROJECT_HANDOFF.md).
+
+### Stabilization
+
+- Replaced child-process preview management with a strict loopback Vite preview owned and closed by the Playwright runner. Repeated independent runs on port 4174 exited and released the port. Firefox launched using the installed Playwright engine and normal user profile permissions. The earlier startup issue occurred before page creation.
+- Used one 10-second deadline for file reading and the disposable extraction worker. Added explicit timeout guidance, checked worker delivery errors and removed callbacks and timers on settlement. Guarded submission against changes and reset while form validation is pending. Zero live workers remained after six synthetic Chromium extraction/reset cycles involving 12 worker instances.
+- Preserved standalone uppercase skills, separated contact headings, improved evidence filtering for address tokens, optional phrasing and ambiguity, and kept the review path local. Checked sample replacement and workflow guards. The preview wraps long text.
+- A pooled Buffer regression was corrected before the final run. WebKit exposed a keyboard focus race at the FAQ fragment. Focus now moves in the layout effect. The test verifies Tab and Enter after the destination receives focus. Four WebKit repeats passed.
+- Extended document, credential and browser-artifact ignores. Reviewed the recovered PDF.js lockfile and optional native entries. npm audit reported zero known vulnerabilities.
+
+### Final checks
+
+Lint, Prettier, 71 Vitest cases in 10 files, TypeScript and the production build passed. Production preview ran 57 scenarios per engine across Chromium, Firefox and WebKit. All 171 passed with four workers in 2.3 minutes. The five extraction scenarios exercise a synthetic DOCX with literal markup and comparison, selectable PDF, image-only PDF, cancellation with retry and isolation, and timeout followed by reset. Synthetic markers were checked against requests, console and storage. Network, URL, storage and console checks cover the exercised paths. The earlier 68/55/3 figures describe a different working tree.
+
+The localhost smoke used synthetic DOCX and PDF at 360 px. One early Firefox dev run timed out waiting for the form. Waiting for the development module graph to settle yielded successful checks. Production Firefox passed the complete suite. See [known issues](KNOWN_ISSUES.md) and [Phase 3 plan](PHASE_3_PLAN.md). Phase 2.5 ends at the local checkpoint.

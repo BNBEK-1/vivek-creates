@@ -45,7 +45,11 @@ async function validateFile(
       clearTimeout(timeout)
       reader.onload = null
       reader.onerror = null
+      reader.onabort = null
       if (reader.readyState === FileReader.LOADING) reader.abort()
+      worker.onmessage = null
+      worker.onerror = null
+      worker.onmessageerror = null
       worker.terminate()
       signal.removeEventListener('abort', cancel)
     }
@@ -63,6 +67,8 @@ async function validateFile(
     worker.onmessageerror = () =>
       finish('Could not read this selection. Choose the file again.')
     try {
+      reader.onabort = () =>
+        finish('File reading was interrupted. Select the file again.')
       reader.onerror = () => finish('Unable to open the file. Choose it again.')
       reader.onload = () => {
         const bytes = reader.result

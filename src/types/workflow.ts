@@ -54,6 +54,7 @@ export type ApplicationError =
   | 'acceleration'
   | 'research'
   | 'network'
+  | 'timeout'
   | 'cancelled'
   | 'results'
   | 'export'

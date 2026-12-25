@@ -1,6 +1,6 @@
 # vivek.creates
 
-The audited frontend includes a fictional walkthrough. The personal workspace checks one PDF or DOCX up to 5 MB (5,000,000 bytes) in the browser. Choose a file or try the fictional Mira Shah sample. Enter company and job title, then select Optimize My Resume to validate the input. Success means the input is ready for future analysis. Reset clears the workspace. Only theme preference persists. No API keys are needed.
+The audited frontend includes a fictional walkthrough. The personal workspace checks one PDF or DOCX up to 5 MB (5,000,000 bytes) in the browser. Choose a file or try the fictional Mira Shah sample. Enter company and job title, then select Optimize My Resume to validate the input. For a personal file, select Extract text locally after validation. A pasted job description enables local keyword comparison, with expandable excerpts from both inputs. Only the fictional walkthrough shows sample scores. Reset clears the workspace. Only theme preference persists. No API keys are needed.
 
 ## Start locally
 
@@ -87,3 +87,7 @@ See [application routes and models](docs/ARCHITECTURE.md#phase-1c) and [verifica
 - `npm run test:e2e -- --browser=all --workers=4` ek production preview par teen engines mein tests chalata hai. Browser count ko unique scenarios se alag padhein.
 - `npm audit` lockfile ke packages ko known advisories se match karta hai. Zero findings future safety ki guarantee nahi hain.
 - Local synthetic screenshots and measurements stay ignored in designs/screenshots/phase-1d. The local gallery is index.html inside that folder. Never capture real documents.
+
+## Phase 2.5 recovery
+
+Start with [the project handoff](PROJECT_HANDOFF.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#phase-25) and [next milestone](docs/PHASE_3_PLAN.md).

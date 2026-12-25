@@ -54,7 +54,7 @@ Workflow uses React state and a pure history reducer. The last 50 draft snapshot
 
 src/types/workflow.ts defines ResumeInput and JobTarget from validated fields. ResumeDocument contains ordered ResumeSection entries. AnalysisProgress tracks stage state. CompanyResearch, ATSScore, KeywordMatch and ResumeSuggestion describe illustrative data. ApplicationError maps to recovery guidance. ExportSettings describes display and output preferences. ExportService is a contract only.
 
-src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Real extraction, scoring, inference, consent-based research and generation remain separate future work. No backend is connected.
+src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Scoring, inference, consent-based research and generation remain separate future work. No backend is connected.
 
 ## Phase 1D hardening
 
@@ -63,3 +63,9 @@ The initial page contains React Router, Home and local form checks. The Workflow
 The reader validates metadata and asynchronously reads at most 5 MB. It transfers ownership of the ArrayBuffer with the format to a dedicated worker. The original filename stays out of worker messages. The worker repeats boundary checks before PDF or ZIP inspection. The six-second timeout spans reading and inspection. Disposal aborts pending reads, clears timers and terminates the worker.
 
 A global file drop guard prevents browser navigation away from unsaved drafts. The picker handles local file selection. Apply the same ownership and cleanup rules to [future ports](PHASE_2_READINESS.md).
+
+## Phase 2.5 local processing
+
+Validation and optional extraction use independent disposable module workers. Both transfer bounded file bytes and format. Validation runs at selection. After form submit the personal workspace shows an explicit extraction action. The shared extraction deadline includes file reading. The extraction worker calls one text adapter then detects headings and records ranges in normalized text. React receives only structured output, warnings and evidence on success. The preview compares those entries against the current pasted description in browser memory. Prepared form invalidation unmounts the preview and releases the job. Clearing only extracted text preserves the checked file.
+
+Read [the handoff](../PROJECT_HANDOFF.md) for file-level responsibilities. The older Phase 2 design contracts describe architecture intent. The current contracts live in src/features/resume-parser/extraction.ts and src/types/workflow.ts.

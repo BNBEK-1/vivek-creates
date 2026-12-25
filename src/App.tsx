@@ -58,12 +58,11 @@ function Shell() {
   useLayoutEffect(() => {
     document.title = home ? 'vivek.creates' : path.slice(1) + ' · vivek.creates'
     if (hash && home) {
-      const frame = requestAnimationFrame(() => {
-        const target = document.getElementById(hash.slice(1))
-        target?.scrollIntoView()
-        target?.focus({ preventScroll: true })
-      })
-      return () => cancelAnimationFrame(frame)
+      // Set fragment focus in this commit. A deferred callback can steal the next Tab or Enter.
+      const target = document.getElementById(hash.slice(1))
+      target?.scrollIntoView()
+      target?.focus({ preventScroll: true })
+      return
     }
     const returning = previous.current !== path
     previous.current = path

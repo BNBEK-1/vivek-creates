@@ -248,7 +248,10 @@ test('keyboard menu, section links, dialogs and accordion', async ({
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL(/#faq$/)
   const items = page.locator('summary')
-  await items.first().focus()
+  // The history URL changes before the router commits focus to the section.
+  await expect(page.locator('#faq')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(items.first()).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('details[open]')).toHaveCount(1)
   await items.nth(1).click()

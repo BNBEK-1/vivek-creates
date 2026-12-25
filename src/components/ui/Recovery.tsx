@@ -9,6 +9,7 @@ const messages: Record<ApplicationError, string> = {
   acceleration: 'AI acceleration unavailable. Continue manually.',
   research: 'Research unavailable. Use the supplied job description.',
   network: 'Network failure. Check your connection and retry.',
+  timeout: 'Local processing took too long. Try a smaller document.',
   cancelled: 'Processing cancelled. You can retry this example.',
   results: 'No results yet. Return to analysis.',
   export: 'Export failed. Review your settings before retrying.',

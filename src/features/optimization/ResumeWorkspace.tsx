@@ -4,6 +4,7 @@ import { useController, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileDropzone } from '@/components/FileDropzone'
 import { Button, Input, Select, Textarea } from '@/components/ui/controls'
+import { ExtractedPreview } from '@/features/resume-parser/ExtractedPreview'
 import { useResumePicker } from '@/features/resume-parser/useResumePicker'
 import {
   emptyFields,
@@ -35,6 +36,7 @@ export function ResumeWorkspace({
   const [fromExample, setFromExample] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [prepared, setPrepared] = useState<AnalysisInput | null>(null)
+  const revision = useRef(0)
   const submitting = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const pickerButton = useRef<HTMLButtonElement>(null)
@@ -60,6 +62,7 @@ export function ResumeWorkspace({
 
   const picker = useResumePicker({
     onClear() {
+      revision.current++
       sampleChanged(false)
       authorize(false)
       setPrepared(null)
@@ -120,11 +123,13 @@ export function ResumeWorkspace({
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting.current || picker.checking || prepared) return
+    const pending = revision.current
     submitting.current = true
     try {
       await handleSubmit(
         (input) => {
           // Keep the typed hand-off in this tab. Any edit invalidates it.
+          if (pending !== revision.current) return
           setPrepared(input)
           authorize(input.resume.sample)
         },
@@ -183,6 +188,7 @@ export function ResumeWorkspace({
         spellCheck={false}
         onSubmit={submit}
         onChange={() => {
+          revision.current++
           setPrepared(null)
           authorize(false)
         }}
@@ -349,9 +355,10 @@ export function ResumeWorkspace({
               Explore sample analysis →
             </Link>
           ) : prepared ? (
-            <p className="text-center text-sm">
-              Analysis for personal resumes is not available yet.
-            </p>
+            <ExtractedPreview
+              resume={prepared.resume}
+              description={prepared.description ?? ''}
+            />
           ) : null}
         </section>
       </form>

@@ -91,7 +91,7 @@ function Questions() {
       </h2>
       {questions.map(([question, answer]) => (
         <details key={question} name="questions">
-          <summary>
+          <summary tabIndex={0}>
             {question}
             <span aria-hidden="true" />
           </summary>

@@ -17,6 +17,12 @@ const wordTypes = [
   'http://purl.oclc.org/ooxml/wordprocessingml/main',
 ]
 
+export class ProtectedDocxError extends Error {
+  constructor() {
+    super('Encrypted document package')
+  }
+}
+
 function requireDocx(condition: unknown): asserts condition {
   if (!condition) throw new Error('Unsupported document package')
 }
@@ -118,7 +124,10 @@ function entryCount(bytes: Uint8Array) {
   throw new Error('Missing archive directory')
 }
 
-export async function checkDocx(bytes: Uint8Array) {
+export async function checkDocx(
+  bytes: Uint8Array,
+  onDocumentXml?: (documentBytes: Uint8Array) => void,
+) {
   const count = entryCount(bytes)
   const parts = new Set([types, rels, documentPath])
   const names = new Set<string>()
@@ -143,7 +152,8 @@ export async function checkDocx(bytes: Uint8Array) {
             .some((segment) => segment === '..' || segment === '.'),
       )
       names.add(key)
-      requireDocx(!item.encrypted && !item.zip64 && !item.extraFieldZip64)
+      if (item.encrypted) throw new ProtectedDocxError()
+      requireDocx(!item.zip64 && !item.extraFieldZip64)
       requireDocx(item.compressionMethod === 0 || item.compressionMethod === 8)
       requireDocx(!key.endsWith('vbaproject.bin') && !key.endsWith('.docm'))
       const size = item.uncompressedSize
@@ -176,6 +186,9 @@ export async function checkDocx(bytes: Uint8Array) {
       requireDocx(written === size)
       if (part) {
         checkPart(name, part)
+        if (name === documentPath && onDocumentXml) {
+          onDocumentXml(part)
+        }
         parts.delete(name)
       }
     }

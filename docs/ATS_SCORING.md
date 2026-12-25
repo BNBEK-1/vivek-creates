@@ -1,6 +1,10 @@
 # ATS matching specification
 
-This document defines the planned evidence boundary. Phase 0 has no score engine. There is no approved numeric formula, weight table or pass threshold.
+The local comparison in src/features/resume-analysis/match.ts reports term mentions only. Each recognized term from the pasted job description appears once, using explicit aliases and case-insensitive boundaries. For example, PostgreSQL includes Postgres but SQL excludes NoSQL. Go requires its capitalized spelling or the Golang alias. C++, C# and .NET retain punctuation. Repeated mentions cannot increase the term count.
+
+Expand a row to inspect the source section, entry number and highlighted excerpt. Review flags cover common negations and optional language. This limited English vocabulary and these heuristics can miss context, multi-line phrases and ambiguous terms. Contact sections are excluded. No job description means no comparison. A term absent from the extracted text does not prove the applicant lacks the skill.
+
+There is no numeric score engine. There is no approved numeric formula, weight table or pass threshold.
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Phase 1D is the current delivery boundary. The Home UI runs locally with synthetic or in-memory state. Exact dark palette and breakpoint verification remain open. Later work needs separate approval.
+Phase 2.5 closes the local recovery and regression review. Phase 2 extraction and an initial evidence-based comparison are present. [Phase 3](PHASE_3_PLAN.md) is the next decision.
 
 | Phase | Deliverable                     | Exit check                                                                                                                                                        |
 | ----- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10,6 +10,7 @@ Phase 1D is the current delivery boundary. The Home UI runs locally with synthet
 | 1C    | Frontend workflow               | Verify guarded routes, fictional demo, undo, responsive editor and preview only                                                                                   |
 | 1D    | Frontend audit                  | Check navigation, privacy, performance, accessibility and processing readiness                                                                                    |
 | 2     | Local document extraction       | Handle PDF and DOCX validation, parsing, removal and failure states with synthetic files. Prove document data stays in memory                                     |
+| 2.5   | Recovery and stabilization      | Compare the two local trees, stabilize worker and test teardown, and verify the checkpoint                                                                        |
 | 3     | Local analysis                  | Validate target fields, show evidence for keyword matches and handle missing job descriptions                                                                     |
 | 4     | Optional public research        | Verify the Worker allowlist, consent, Turnstile, rate limits, secret boundaries, zero-spend fallback and minimal logs                                             |
 | 5     | Local optimization and editor   | Verify optional on-device suggestions preserve factual details and require review                                                                                 |
