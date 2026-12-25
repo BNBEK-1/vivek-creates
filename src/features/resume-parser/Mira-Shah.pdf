@@ -1,0 +1,179 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
+endobj
+6 0 obj
+<<
+/Author (vivek.creates) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Mira Shah | Data Analyst | Fictional resume) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Length 4290
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.141176 .356863 1 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 48 791.8898 Tm (FICTIONAL SAMPLE    /    ENTRY LEVEL) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F2 36 Tf 43.2 TL ET
+BT 1 0 0 1 48 743.8898 Tm (Mira Shah) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F2 15 Tf 18 TL ET
+BT 1 0 0 1 48 716.8898 Tm (Data Analyst   /   Pune, India) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 693.8898 Tm (mira.shah@example.com    |    Target company: Northstar) Tj T* ET
+.141176 .356863 1 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 653.8898 Tm (PROFILE) Tj T* ET
+.858824 .87451 .917647 RG
+n 48 645.8898 m 547.2756 645.8898 l S
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 621.8898 Tm (Recent statistics graduate who builds dashboards and checks data quality. Interested in helping) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 605.8898 Tm (Northstar's sales team understand weekly changes in orders and revenue.) Tj T* ET
+.141176 .356863 1 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 561.8898 Tm (PROJECTS) Tj T* ET
+.858824 .87451 .917647 RG
+n 48 553.8898 m 547.2756 553.8898 l S
+.066667 .066667 .07451 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 48 527.8898 Tm (Weekly sales dashboard) Tj T* ET
+.141176 .356863 1 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 445 527.8898 Tm (March 2026) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 504.8898 Tm (Built a Python dashboard to track weekly sales across four product categories. Used pandas to) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 488.8898 Tm (reconcile 12,400 synthetic orders, flag duplicates and compare sales with the previous week.) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 48 433.8898 Tm (Customer retention study) Tj T* ET
+.141176 .356863 1 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 445 433.8898 Tm (October 2025) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 410.8898 Tm (Wrote SQL queries to group 3,200 fictional customers by their first purchase month. Presented) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 394.8898 Tm (retention trends in Power BI and documented the limits of the sample.) Tj T* ET
+.141176 .356863 1 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 336.8898 Tm (TECHNICAL SKILLS) Tj T* ET
+.858824 .87451 .917647 RG
+n 48 328.8898 m 547.2756 328.8898 l S
+.066667 .066667 .07451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 305.8898 Tm (Analysis) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 168 305.8898 Tm (Python, pandas, NumPy, descriptive statistics, cohort analysis) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 282.8898 Tm (Data preparation) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 168 282.8898 Tm (SQL joins, window functions, Excel pivot tables, Power Query) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 259.8898 Tm (Reporting) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 168 259.8898 Tm (Power BI, Matplotlib, Streamlit, written summaries) Tj T* ET
+.141176 .356863 1 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 210.8898 Tm (EDUCATION) Tj T* ET
+.858824 .87451 .917647 RG
+n 48 202.8898 m 547.2756 202.8898 l S
+.066667 .066667 .07451 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 48 176.8898 Tm (BSc in Statistics) Tj T* ET
+.141176 .356863 1 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 431 176.8898 Tm (2023 - 2026) Tj T* ET
+.066667 .066667 .07451 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 152.8898 Tm (Western Hills College of Science, Pune) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 125.8898 Tm (Coursework included probability, database systems and regression. Led the final project presentation) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 48 109.8898 Tm (on measuring changes in customer retention.) Tj T* ET
+.858824 .87451 .917647 RG
+n 48 58 m 547.2756 58 l S
+.278431 .286275 .337255 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 48 36.88976 Tm (FICTIONAL RESUME   /   All names, projects and figures are illustrative.) Tj T* ET
+.278431 .286275 .337255 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 36.88976 Tm (1 / 1) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000524 00000 n 
+0000000592 00000 n 
+0000000892 00000 n 
+0000000951 00000 n 
+trailer
+<<
+/ID 
+[<2eb245fb59c317ae2ab37fb67a8a38de><2eb245fb59c317ae2ab37fb67a8a38de>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
+startxref
+5292
+%%EOF

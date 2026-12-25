@@ -1,0 +1,477 @@
+.footer {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.sample-label {
+  background: var(--drop);
+  color: var(--link);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px;
+}
+.flow {
+  padding-bottom: 32px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.flow h1,
+.flow h2,
+.flow h3 {
+  font-family: var(--heading);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.flow h1 {
+  line-height: 1.2;
+}
+
+.flow h3 {
+  margin-top: 20px;
+}
+.flow p {
+  color: var(--muted-foreground);
+  margin: 8px 0 16px;
+  line-height: 1.6;
+}
+.flow .card {
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+}
+.flow .row,
+.flow .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.flow .row {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.flow .actions {
+  margin-block: 12px;
+}
+.split {
+  display: grid;
+
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.analysis,
+.info {
+  max-width: 740px;
+  margin: auto;
+}
+.analysis progress {
+  accent-color: var(--primary);
+  width: 100%;
+}
+
+.suggest {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  margin-bottom: 8px;
+}
+.analysis li span {
+  color: var(--link);
+  text-transform: capitalize;
+}
+.flow summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flow summary:after {
+  content: '+';
+}
+.flow details[open] > summary:after {
+  content: '−';
+}
+.flow .button:disabled {
+  opacity: 0.55;
+}
+.flow .button:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.flow .button-link:hover {
+  text-decoration: underline;
+}
+
+.studio label,
+.studio h2 {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.studio .field {
+  margin-top: 6px;
+}
+.edits textarea.field {
+  height: auto;
+}
+.preview {
+  position: relative;
+  top: 0;
+}
+.preview .button-link {
+  width: 44px;
+  font-size: 24px;
+}
+.scroll-paper {
+  overflow: auto;
+
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+.sheet {
+  background: white;
+  color: #17171b;
+  aspect-ratio: 210/297;
+  width: 100%;
+  overflow: auto;
+  font-family: Arial, sans-serif;
+  line-height: 1.42;
+  color-scheme: light;
+  white-space: pre-wrap;
+}
+.sheet .entry {
+  margin-block: 0.55em;
+}
+.sheet .candidate {
+  font-size: 2em;
+  font-weight: bold;
+}
+.flow .sheet h3 {
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 1.1em;
+  margin-top: 1em;
+  border-bottom: 1px solid #aaa;
+  letter-spacing: 0;
+}
+.Modern,
+.Minimal {
+  font-family: Arial, sans-serif;
+}
+.Modern h3,
+.Modern .candidate {
+  color: #1746bf;
+}
+.flow .Minimal h3 {
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.95em;
+}
+.flow .mobile-switch {
+  display: none;
+}
+
+.flow {
+  font-size: 14px;
+  padding-top: 18px;
+}
+.flow .back {
+  margin-bottom: 14px;
+}
+.flow h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+.flow h2 {
+  font-size: 20px;
+}
+.flow .row p,
+.info > p {
+  margin: 16px 0 0;
+}
+.flow .row,
+.info > p {
+  margin-bottom: 40px;
+}
+.flow .row {
+  align-items: flex-start;
+}
+.flow .info {
+  max-width: 760px;
+  margin: 0;
+}
+.flow .info .card {
+  padding: 20px;
+  min-height: 158px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
+.flow .info h2 {
+  font-size: 17px;
+}
+.flow .info .card p {
+  margin-top: 16px;
+}
+.flow .analysis {
+  max-width: 620px;
+}
+.analysis progress {
+  height: 6px;
+  appearance: none;
+  margin: 16px 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.analysis progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.analysis progress::-webkit-progress-value {
+  background: var(--primary);
+}
+.analysis li {
+  line-height: 48px;
+  color: var(--muted-foreground);
+}
+.analysis li.current,
+.score,
+.suggest strong {
+  color: var(--link);
+}
+.analysis li.done {
+  color: var(--foreground);
+}
+.analysis li span {
+  margin-right: 8px;
+}
+.analysis .button,
+.preview > a {
+  width: 100%;
+  margin-top: 16px;
+}
+.split {
+  grid-template-columns: minmax(0, 43.0556%) minmax(0, 1fr);
+  align-items: start;
+}
+.score {
+  font: 800 clamp(46px, 5vw, 60px) var(--heading);
+  margin-top: 14px;
+  color: var(--link);
+}
+.metrics {
+  margin-top: 22px;
+}
+.flow details {
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+.flow summary {
+  font-size: 14px;
+  min-height: 44px;
+}
+.flow details[open] {
+  padding-bottom: 14px;
+}
+.flow .recommendations {
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+.recommendations h3 {
+  font: 600 15px var(--font-sans);
+  margin-top: 16px;
+}
+.recommendations a {
+  margin-top: auto;
+}
+.preview {
+  max-width: 540px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview .scroll-paper {
+  width: 100%;
+}
+.preview .actions {
+  margin: 0;
+  gap: 8px;
+}
+.preview .actions .button {
+  background: none;
+  border: none;
+  color: var(--link);
+  padding: 0;
+  min-height: 44px;
+}
+.preview [aria-pressed='true'] {
+  text-decoration: underline;
+}
+.preview [role='status']:empty {
+  display: none;
+}
+.preview .actions .button-link {
+  width: 44px;
+  color: inherit;
+  font-size: 18px;
+}
+.suggest strong {
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.proposed {
+  padding: 16px;
+  background: var(--drop);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.suggest .button {
+  min-width: 120px;
+}
+.flow .edits h2 {
+  margin-bottom: 0;
+}
+.settings .actions:first-of-type .button {
+  width: 100%;
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  padding: 10px 16px;
+  min-height: 72px;
+}
+.settings .actions:first-of-type [aria-pressed='true'] {
+  color: var(--link);
+  border: 1px solid var(--link);
+  background: var(--drop);
+}
+.settings small {
+  color: var(--muted-foreground);
+  font-weight: 400;
+  font-size: 13px;
+}
+.settings > button {
+  width: 100%;
+}
+.flow .sheet h3 {
+  text-transform: uppercase;
+  font-size: 1em;
+}
+.flow .Classic h3 {
+  padding-bottom: 0.4em;
+  margin-top: 2em;
+}
+.flow .Modern {
+  font-family: var(--font-sans);
+}
+.flow .sheet .candidate {
+  font-family: var(--heading);
+  font-weight: 800;
+}
+@media (max-width: 1099px) {
+  .split {
+    grid-template-columns: minmax(0, 47%) minmax(0, 1fr);
+  }
+  .flow .card {
+    padding: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow .mobile-switch {
+    display: flex;
+    margin-bottom: 12px;
+  }
+  .viewing > section:first-child {
+    display: none;
+  }
+  .preview {
+    margin: auto;
+    width: 100%;
+  }
+  .flow .row {
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .flow .actions {
+    gap: 8px;
+  }
+  .flow .card {
+    padding: 18px;
+  }
+  .flow .button {
+    font-size: 13px;
+  }
+  .flow .button-outline,
+  .flow .button-primary {
+    padding: 6px 10px;
+  }
+  .flow .preview .actions {
+    gap: 6px;
+  }
+  .flow .preview .button-link {
+    width: 44px;
+  }
+  .flow .recommendations {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow > .card,
+  .flow > .split {
+    animation: arrive 0.18s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.75;
+      transform: translateY(4px);
+    }
+  }
+}
+
+.metrics summary {
+  display: grid;
+  grid-template-columns: 40% 1fr auto;
+}
+.flow .metrics summary b {
+  font-weight: 600;
+}
+.flow .results > section:first-child {
+  padding-bottom: 14px;
+}
+.flow .analysis li span {
+  color: inherit;
+}
+.flow .analysis .button-link {
+  width: auto;
+}
+.flow .sheet {
+  height: 141.42857cqw;
+}
+.flow .sheet .entry {
+  white-space: pre-wrap;
+}
+@media (max-width: 767px) {
+  .flow summary {
+    min-height: 44px;
+  }
+  .flow .metrics summary {
+    grid-template-columns: 55% 1fr auto;
+  }
+}
+
+.flow .tools .button {
+  min-width: 44px;
+}
+@media (max-width: 767px) {
+  .field,
+  .studio .field {
+    font-size: 16px;
+  }
+  .flow .row .button {
+    min-width: 44px;
+  }
+}

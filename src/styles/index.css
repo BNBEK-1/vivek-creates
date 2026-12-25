@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import './controls.css';
+@import './home.css';
+@import './workspace.css';
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #fafaf8;
+  --foreground: #111113;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --primary: #245bff;
+  --primary-foreground: #fff;
+  --muted-foreground: #62626b;
+  --border: #e5e5e8;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 10px;
+  --link: var(--primary);
+  --drop: #f3f6ff;
+  --drop-stroke: #a9bcff;
+  --error: #b42318;
+  --success: #126549;
+  --divider: #26272c;
+  --eyebrow: #91afff;
+  --highlight: #7196ff;
+  --intro: #ced0d9;
+  --example: #0b0c10;
+  --toggle: #1b1c22;
+  --toggle-stroke: #35363c;
+  --radius-card: 20px;
+  --radius-drop: 14px;
+  --space-unit: 8px;
+  --control-height: 44px;
+  --button-height: 48px;
+  --heading: 'Manrope', system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0b0c10;
+  --card: #1b1c22;
+  --foreground: #fafaf8;
+  --muted-foreground: #b9bbc6;
+  --border: #35363c;
+  --link: #91afff;
+  --drop: #1f293f;
+  --drop-stroke: #7196ff;
+  --ring: #91afff;
+  --error: #ffaaa0;
+  --success: #89e4bd;
+  --example: #000;
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: var(--heading);
+  --color-error: var(--error);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ready: #16835c;
+  --color-review: #b86a00;
+  --color-hero: #000;
+  --color-divider: var(--divider);
+  --color-brand-dot: #5280ff;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-drop);
+  --radius-2xl: var(--radius-card);
+}
+
+/* Match measured Home gutters at 390 and 834 px, then center at 1152 px. */
+.shell {
+  margin-inline: auto;
+  width: calc(100% - 2 * clamp(20px, 4.505vw + 2.43px, 40px));
+  max-width: 1152px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 16px;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+    a,
+    button,
+    .field,
+    .dropzone {
+      transition:
+        color 0.15s,
+        background-color 0.15s,
+        border-color 0.15s;
+    }
+  }
+}

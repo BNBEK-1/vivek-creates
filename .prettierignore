@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+blob-report
+package-lock.json
+designs/*.svg
+tmp/pdfs/
+
+designs/screenshots/
