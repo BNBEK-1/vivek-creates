@@ -1,29 +1,35 @@
 # vivek.creates | Local engineering handoff
 
+## Integration branch in progress
+
+Continue in this repository on integration/antigravity-review. The clean primary and reference trees diverged after Phase 1D. The reference on Desktop is read-only. Use the [integration report](docs/INTEGRATION_REPORT.md) for the file-level decisions. Phase 3 and opt-in Phase 4 remain authoritative. The editor lives in the current extracted review and uses the confirmed or manual description and the same rubric. Results link to /#personal-editor with no draft in history. Editing invalidates stale results. Clear or replace releases history. Export uses the current draft only. Do not accept Desktop's old release verdict or assume that the local AI engine ran.
+
+Current verification is in [progress](docs/PROGRESS.md#integration-review). No model weights were authorized, installed or tested. Inference must stay separately consented and optional. Any public launch, license choice, paid service or publication requires explicit approval.
+
 ## Open this workspace
 
 Primary directory on this machine is C:\Users\HP\Documents\Codex\2026-12-24\new-chat-16\vivek-creates. Verify with git status -sb and git log -2 --oneline. Phase 4 follows the local Phase 3 checkpoint on main.
 
 The older copy at `C:\Users\HP\OneDrive\Desktop\vivek-creates` has the same Phase 1D parent and its own uncommitted changes. Before stabilization both tracked 94 paths. SHA-256 comparison of tracked and nonignored untracked files found 16 older local changes and 25 primary changes. The two manifests and lockfiles matched. All older paths were present in the primary. Twelve files differed in content. The older parser called extractors directly. Its PDF loader, heading detector, preview, contracts, extraction tests and workspace integration are earlier variants. README, scoring notes, progress, roadmap, Playwright and Vite config also diverged. The primary added the extraction worker, matcher, comparison component and matcher tests. The old tree is retained in place. Compare any subsequent edits individually before copying. Generated and ignored files were outside this comparison.
 
-Read AGENTS.md, SECURITY.md and docs/ROADMAP.md first. Use the Phase 4 entry in [progress](docs/PROGRESS.md) for current verification. Earlier task plans describe the point in time when they were written.
+Read AGENTS.md, SECURITY.md and docs/ROADMAP.md first. Use the integration entry in [progress](docs/PROGRESS.md) for current verification. Earlier task plans describe the point in time when they were written.
 
 ## Objective and delivery boundary
 
 Help applicants tailor a truthful, single-column resume to a specific job while keeping their file and edits on their device. The intended workflow covers local intake, evidence-based comparison, optional consent-based company context, user-reviewed wording improvements and deliberate local PDF/DOCX export. Keep costs at zero, preserve factual details and give the applicant final control.
 
-| Milestone | Actual state                                                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 0         | Local tooling, strict TypeScript, tokens, test runner and preview security policy in place                                      |
-| 1A        | Responsive Home, local artwork, navigation, FAQ, theme and shared controls                                                      |
-| 1B        | Single PDF/DOCX intake, replacement, validation, form checks and reset                                                          |
-| 1C        | Guarded fictional walkthrough through review and template preview. Undo, redo and user edits work. File generation is disabled. |
-| 1D        | Frontend and security audit recorded in docs. Browser evidence is historical and local.                                         |
-| 2         | Opt-in PDF and DOCX text extraction on personal uploads, normalized sections, evidence ranges and warnings                      |
-| 2.5       | Recovery checkpoint. See [issues](docs/KNOWN_ISSUES.md) and [verification](docs/PROGRESS.md#phase-25)                           |
-| 3         | Local match and resume health dashboard. [Formula, evidence and examples](docs/ATS_SCORING.md).                                 |
-| 4         | Local opt-in Greenhouse research and confirmed scoring. Production approval pending.                                            |
-| 5–6       | Local edits, export and release review require separate scope.                                                                  |
+| Milestone | Actual state                                                                                                                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0         | Local tooling, strict TypeScript, tokens, test runner and preview security policy in place                                                                                                                                        |
+| 1A        | Responsive Home, local artwork, navigation, FAQ, theme and shared controls                                                                                                                                                        |
+| 1B        | Single PDF/DOCX intake, replacement, validation, form checks and reset                                                                                                                                                            |
+| 1C        | Guarded fictional walkthrough through review and template preview. Undo, redo and user edits work. File generation is disabled.                                                                                                   |
+| 1D        | Frontend and security audit recorded in docs. Browser evidence is historical and local.                                                                                                                                           |
+| 2         | Opt-in PDF and DOCX text extraction on personal uploads, normalized sections, evidence ranges and warnings                                                                                                                        |
+| 2.5       | Recovery checkpoint. See [issues](docs/KNOWN_ISSUES.md) and [verification](docs/PROGRESS.md#phase-25)                                                                                                                             |
+| 3         | Local match and resume health dashboard. [Formula, evidence and examples](docs/ATS_SCORING.md).                                                                                                                                   |
+| 4         | Local opt-in Greenhouse research and confirmed scoring. Production approval pending.                                                                                                                                              |
+| 5–6       | Integrated PersonalEditor, deterministic suggestions, gated WebLLM worker (`@mlc-ai/web-llm@0.2.89`), PDF (`pdf-lib`) & DOCX (`docx`) export, `166/166` unit tests, `70/70` Chromium E2E. **READY FOR INDEPENDENT CODEX REVIEW.** |
 
 ## Setup and commands
 
@@ -90,4 +96,8 @@ Lint, format, strict production build, 106 unit tests and 189 Playwright runs pa
 
 Phase 4 ends after local verification. Run npm run dev:worker and npm run dev in separate terminals, then use http://127.0.0.1:5173/ with synthetic input. The first command starts Wrangler locally on 8787. The second runs Vite and proxies the health and research endpoints. [Workflow](docs/COMPANY_RESEARCH.md), [verified directory](docs/SUPPORTED_COMPANIES.md), [API](docs/API_REFERENCE.md), [verification](docs/PROGRESS.md#phase-4). Check manual and health-only paths with the Worker stopped. Role ranking never changes local resume scoring. Keep all providers outside the personal analysis boundary.
 
-The next decision covers Phase 5 on-device, applicant-reviewed edits. Verify factual preservation, consent and local fallback before implementation. The research service is local. Public use still requires isolated challenge token acquisition, real bindings, quota and privacy review under docs/SECURITY_PLAN.md. Keep publication and deployment separate.
+## Integration branch status (Phase 7 complete)
+
+Branch `integration/antigravity-review` passed `npm run lint` (`0` warnings), `npm run format:check`, `npm run typecheck`, `npm test` (`15/15` files, `166/166` tests), `npm run build` (`index.js` `485.54 kB`), `npm audit` (`0 vulnerabilities`), and Playwright Chromium (`70/70` in `56.9s`). See [final audit](docs/FINAL_AUDIT.md), [release checklist](docs/RELEASE_CHECKLIST.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), and [local AI spec](docs/LOCAL_AI.md).
+
+Next decision: review `integration/antigravity-review` independently, re-run `--browser=firefox` and `--browser=webkit` on an unrestricted host, choose an open-source `LICENSE`, and resolve [release gates](docs/RELEASE_CHECKLIST.md) before any merge or public deployment.

@@ -23,6 +23,8 @@ WebKit also exposed an intermittent FAQ keyboard problem. A hash change can prec
 - **Low** — Playwright WebKit is an engine check. Physical Safari, mobile keyboards, assistive technology and exact Figma color verification remain separate checks. The older directory contains independent work and should remain available for comparison.
 
 - **Low** — One Firefox development smoke timed out waiting for a form after initial navigation. The same PDF and DOCX smoke passed on a fresh network-idle page. The cause of the cold development delay remains uncertain. Recheck after a fresh dependency cache on the target host.
+- **Medium (integration branch)** — In this Windows session, launching Playwright Firefox/WebKit triggered OS/firewall launch blocks (`2ms` launch failure). Chromium passed `70/70` after integration; re-run `--browser=firefox` and `--browser=webkit` on an unrestricted host before merging `integration/antigravity-review` to `main`.
+- **Medium (release gate)** — `LICENSE` file and real private security contact in `SECURITY.md` remain pending before public deployment. Optional WebLLM weights (`~214 MB`) require explicit `--approve-214MB` provisioning and compatible `shader-f16` WebGPU hardware.
 
 ## Reproduce and recover
 
