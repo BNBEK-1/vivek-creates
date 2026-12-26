@@ -17,6 +17,6 @@ The theme module is the sole localStorage exception. Its fixed key accepts only 
 
 ## Report a vulnerability
 
-Contact the maintainer privately through a verified private channel. A dedicated reporting address is pending before public release. Share the affected version, impact and minimal synthetic reproduction. Exclude real resumes, keys, personal details and raw logs. If a credential leaks, revoke it at the provider and replace it before resuming use.
+Report security issues privately through GitHub Private Vulnerability Reporting at https://github.com/BNBEK-1/vivek-creates/security/advisories/new rather than opening a public issue. Share the affected version, impact and minimal synthetic reproduction. Exclude real resumes, keys, personal details and raw logs. If a credential leaks, revoke it at the provider and replace it before resuming use.
 
 See the [security plan](docs/SECURITY_PLAN.md) for checks required before each capability ships.

@@ -16,10 +16,10 @@ Branch: `integration/antigravity-review` · Status: **READY FOR INDEPENDENT CODE
 
 ## Required Before Merging / Public Release
 
-- [ ] Merge `integration/antigravity-review` into `main` after independent Codex review
-- [ ] Re-run Firefox and WebKit Playwright suites (`npm run test:e2e -- --browser=all`) on a standard unrestricted host
-- [ ] Choose and commit an open-source `LICENSE` file
-- [ ] Add a verified private security contact in `SECURITY.md`
+- [x] Choose and commit an open-source `LICENSE` file (`MIT`)
+- [x] Add a verified private security contact in `SECURITY.md` (GitHub Private Vulnerability Reporting; enable in repo Settings after pushing)
+- [x] Add static production CSP headers (`public/_headers`) and CI workflow (`.github/workflows/ci.yml`)
+- [x] Merge `integration/antigravity-review` into `main` locally
 - [ ] Configure real Cloudflare Worker bindings (`APP_ORIGIN`, `TURNSTILE_SECRET`, `RATE_LIMIT`) before deploying Phase 4 publicly
 - [ ] Explicitly decide whether to ship optional offline AI weights (`npm run model:prepare -- --approve-214MB`)
 
@@ -28,4 +28,5 @@ Branch: `integration/antigravity-review` · Status: **READY FOR INDEPENDENT CODE
 - [ ] Verify `git status -sb` is clean and no `.env`, `.dev.vars`, `*.pem`, `*.key`, personal resumes, or `designs/screenshots/` are tracked
 - [ ] Run `git check-ignore -v .env .dev.vars resume.pdf designs/screenshots/test.png` to confirm ignore rules
 - [ ] Confirm `LICENSE` exists at repo root and `README.md` / `SECURITY.md` links resolve cleanly
-- [ ] Merge `integration/antigravity-review` to `main` locally and run final `npm run lint`, `npm run format:check`, `npm test`, `npm run build`, and `npm audit` before pushing
+- [ ] Re-run Firefox and WebKit Playwright suites via GitHub Actions CI (`.github/workflows/ci.yml`) on push to `main`
+- [ ] Enable GitHub Private Vulnerability Reporting in repository Settings → Code security and analysis

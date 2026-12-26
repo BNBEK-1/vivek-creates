@@ -69,7 +69,7 @@ Run `npm run build` before `npm run test:e2e`. Playwright starts the preview on 
 - [Roadmap](docs/ROADMAP.md) and [progress](docs/PROGRESS.md) track milestones.
 - Read [security rules](SECURITY.md), the [security plan](docs/SECURITY_PLAN.md) and [contributor instructions](AGENTS.md) before changes.
 
-[GitHub project](https://github.com/BNBEK-1/vivek-creates) opens from the navigation. Repository licensing is still pending.
+[GitHub project](https://github.com/BNBEK-1/vivek-creates) opens from the navigation. Released under the [MIT License](LICENSE).
 
 ## Phase 1C walkthrough
 

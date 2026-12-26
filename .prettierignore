@@ -13,3 +13,5 @@ designs/screenshots/
 worker/.wrangler/
 
 public/offline-ai/
+public/_headers
+LICENSE
