@@ -18,7 +18,6 @@ export type AnalysisProgress = {
 }
 export interface ATSScore {
   original: number
-  proposed: number
   breakdown: Record<string, string>
 }
 export interface KeywordMatch {

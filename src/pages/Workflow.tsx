@@ -225,10 +225,8 @@ function Results() {
       <div className="split results">
         <section className="card">
           <h2>Estimated match</h2>
-          <div className="score">
-            {score.original} → {score.proposed}
-          </div>
-          <p>Out of 100 · Illustrative scores</p>Original vs. proposed edits
+          <div className="score">{score.original} / 100</div>
+          <p>Illustrative example · Original sample only</p>
           <div className="metrics">
             {rows.map(([name, n, copy]) => (
               <details key={name}>
@@ -268,7 +266,7 @@ function Results() {
           </p>
           <h3>How scoring works</h3>
           <p>
-            Six weighted categories illustrate the proposed match. These fixed
+            Six weighted categories illustrate the sample match. These fixed
             examples do not predict a shortlist or change as you edit.
           </p>
           <Link

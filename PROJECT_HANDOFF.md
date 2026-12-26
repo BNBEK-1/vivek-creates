@@ -2,11 +2,11 @@
 
 ## Open this workspace
 
-Primary directory on this machine is C:\Users\HP\Documents\Codex\2026-12-24\new-chat-16\vivek-creates. Verify with git status -sb and git log -2 --oneline. Recovery checkpoint follows adce1a7 on main.
+Primary directory on this machine is C:\Users\HP\Documents\Codex\2026-12-24\new-chat-16\vivek-creates. Verify with git status -sb and git log -2 --oneline. Phase 3 follows the local Phase 2.5 checkpoint on main.
 
 The older copy at `C:\Users\HP\OneDrive\Desktop\vivek-creates` has the same Phase 1D parent and its own uncommitted changes. Before stabilization both tracked 94 paths. SHA-256 comparison of tracked and nonignored untracked files found 16 older local changes and 25 primary changes. The two manifests and lockfiles matched. All older paths were present in the primary. Twelve files differed in content. The older parser called extractors directly. Its PDF loader, heading detector, preview, contracts, extraction tests and workspace integration are earlier variants. README, scoring notes, progress, roadmap, Playwright and Vite config also diverged. The primary added the extraction worker, matcher, comparison component and matcher tests. The old tree is retained in place. Compare any subsequent edits individually before copying. Generated and ignored files were outside this comparison.
 
-Read AGENTS.md, SECURITY.md and docs/ROADMAP.md first. Use the Phase 2.5 entry in [progress](docs/PROGRESS.md) for current verification. Earlier task plans describe the point in time when they were written.
+Read AGENTS.md, SECURITY.md and docs/ROADMAP.md first. Use the Phase 3 entry in [progress](docs/PROGRESS.md) for current verification. Earlier task plans describe the point in time when they were written.
 
 ## Objective and delivery boundary
 
@@ -21,7 +21,7 @@ Help applicants tailor a truthful, single-column resume to a specific job while 
 | 1D        | Frontend and security audit recorded in docs. Browser evidence is historical and local.                                              |
 | 2         | Opt-in PDF and DOCX text extraction on personal uploads, normalized sections, evidence ranges and warnings                           |
 | 2.5       | Recovery checkpoint. See [issues](docs/KNOWN_ISSUES.md) and [verification](docs/PROGRESS.md#phase-25)                                |
-| 3         | Existing work includes local description comparison and evidence. Continue with [Phase 3](docs/PHASE_3_PLAN.md) after approval.      |
+| 3         | Local match and resume health dashboard. [Formula, evidence and examples](docs/ATS_SCORING.md).                                      |
 | 4–6       | Optional research, local optimization and personal editing, document generation and launch review each need separate scope approval. |
 
 ## Setup and commands
@@ -48,8 +48,8 @@ Use Node 22.13+ on 22.x or Node 24+, npm 10+, and the pinned package-lock.json. 
 - `src/features/optimization/ResumeWorkspace.tsx` coordinates React Hook Form, workspaceSchema.ts, the checked file and the prepared in-memory request. Target changes invalidate prepared data. Avoid copying these fields into URL or history.
 - `src/features/resume-parser/` owns fileSelection, useResumePicker, validate, validation.worker and inspect. Its extraction.ts defines contracts and budgets. extract.ts reads bytes with an abortable FileReader, transfers ownership to extraction.worker.ts and terminates it on settlement. pdfExtract.ts loads local PDF.js modules on demand. docx.ts checks the ZIP package and gives docxExtract.ts the main XML. sections.ts records offsets into normalized text. ExtractedPreview.tsx owns opt-in progress, retry and clearing.
 - `src/features/resume-analysis/match.ts` compares supported terms and aliases with entry excerpts. Comparison.tsx expands source evidence. Statuses are Mentioned, Review and Not found. Evidence indicates text presence. See [matching policy](docs/ATS_SCORING.md).
-- `src/pages/Workflow.tsx`, `src/features/resume-analysis/example.ts`, `src/features/optimization/Studio.tsx` and `src/store/draft.ts` handle the illustrative demo, progress, review history, A4 preview and template preferences. The personal path stops at local comparison. Keep illustrative values isolated.
-- Public routes are /, /privacy, /about and /faq with a fallback 404. Explicit sample selection and validation gate /analysis, /results, /editor and /export. Refresh loses the session. Review route guards before changing navigation.
+- `src/pages/Workflow.tsx`, `src/features/resume-analysis/example.ts`, `src/features/optimization/Studio.tsx` and `src/store/draft.ts` handle the illustrative demo, progress, review history, A4 preview and template preferences. The personal path ends at the local results dashboard. See [Phase 3 architecture](docs/ARCHITECTURE.md#phase-3-personal-results). Keep illustrative values isolated.
+- Public routes are /, /privacy, /about and /faq with a fallback 404. An in-memory personal report also grants access to /results. Explicit sample selection and validation gate the walkthrough at /analysis, /results, /editor and /export. Refresh loses the session. Review route guards before changing navigation.
 - `src/types/workflow.ts` defines shared models. `tests/unit`, `tests/fixtures` and `tests/e2e` hold logic, synthetic files and browser checks. `tests/preview.ts` owns the preview lifecycle. `worker/` reserves a future server boundary. `docs/` contains product, design, security and verification records.
 
 ## Stack and design
@@ -73,10 +73,14 @@ Shared navigation and information screens live in src/App.tsx. Keep existing vis
 3. Keep files, text, job inputs, excerpts and drafts in volatile browser memory. Use text rendering, fixed error codes, local assets, strict CSP and bounded parsing. Keep sensitive values out of URLs, logs, persistence, telemetry, test recordings, repository and prompts. Logs and captures must use synthetic data only.
 4. External research requires explicit consent and validated company and role only. Credentials belong in future Worker bindings. Follow [security policy](SECURITY.md). All further work stays local until separately approved.
 
+## Phase 3 verification
+
+Lint, format, strict production build, 106 unit tests and 189 Playwright runs passed (63 each in Chromium, Firefox and WebKit). See [progress](docs/PROGRESS.md#phase-3). Run the focused checks with npm test -- tests/unit/scoring.test.ts and npm run test:e2e -- tests/e2e/scoring.spec.ts after building.
+
 ## Phase 2.5 verification
 
 71 unit cases and 57 browser scenarios on each of Chromium, Firefox and WebKit passed. See [current verification](docs/PROGRESS.md#phase-25) for release checks and the limits of the evidence. Each QA run uses only synthetic documents. In the personal path hidden editable data lives in memory until discard, reset or page exit. Use synthetic data even during troubleshooting.
 
 ## Continuing after handoff
 
-Phase 2 already has working extractors. Start with the existing validation and extraction tests, then review parser warnings, offsets, bounded-resource behavior and lifecycle cases in [known issues](docs/KNOWN_ISSUES.md). The rollout list in docs/PHASE_2_PLAN.md predates the disposable worker. Keep the existing extraction modules and strict preview CSP. Run the ordered checks above after fixes and update docs/PROGRESS.md. The next approval is for Phase 3 evidence quality. Numeric scoring, public lookup, AI integration, accounts, database, deployment and publishing each require separate decisions.
+Phase 3 ends at personal evidence review. For the next approval, review the [roadmap](docs/ROADMAP.md) and SECURITY.md. Phase 4 would require a consent and data-flow review for optional public company context. Keep local scoring usable independently. Only validated company and role could leave the device after explicit consent. Keep any future credentials in Worker bindings. Recheck the example, limitations, consent refusal, privacy and full browser suite before proceeding. Keep rewriting, document generation and publishing separately scoped.

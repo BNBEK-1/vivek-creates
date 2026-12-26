@@ -13,7 +13,7 @@ Feature folders group code that changes together. A parser change can be tested 
 | src/components/ui             | Shared shadcn primitives, added on demand                |
 | src/pages                     | Screen composition                                       |
 | src/features/resume-parser    | File checks and local extraction                         |
-| src/features/resume-analysis  | Evidence and keyword comparison                          |
+| src/features/resume-analysis  | Evidence, local rubric and results                       |
 | src/features/company-research | Optional public lookup boundary                          |
 | src/features/optimization     | Grounded suggestions and review                          |
 | src/features/export           | Local PDF and DOCX generation                            |
@@ -54,7 +54,7 @@ Workflow uses React state and a pure history reducer. The last 50 draft snapshot
 
 src/types/workflow.ts defines ResumeInput and JobTarget from validated fields. ResumeDocument contains ordered ResumeSection entries. AnalysisProgress tracks stage state. CompanyResearch, ATSScore, KeywordMatch and ResumeSuggestion describe illustrative data. ApplicationError maps to recovery guidance. ExportSettings describes display and output preferences. ExportService is a contract only.
 
-src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Scoring, inference, consent-based research and generation remain separate future work. No backend is connected.
+src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Inference, consent-based research and generation remain separate future work. No backend is connected.
 
 ## Phase 1D hardening
 
@@ -69,3 +69,12 @@ A global file drop guard prevents browser navigation away from unsaved drafts. T
 Validation and optional extraction use independent disposable module workers. Both transfer bounded file bytes and format. Validation runs at selection. After form submit the personal workspace shows an explicit extraction action. The shared extraction deadline includes file reading. The extraction worker calls one text adapter then detects headings and records ranges in normalized text. React receives only structured output, warnings and evidence on success. The preview compares those entries against the current pasted description in browser memory. Prepared form invalidation unmounts the preview and releases the job. Clearing only extracted text preserves the checked file.
 
 Read [the handoff](../PROJECT_HANDOFF.md) for file-level responsibilities. The older Phase 2 design contracts describe architecture intent. The current contracts live in src/features/resume-parser/extraction.ts and src/types/workflow.ts.
+
+## Phase 3 personal results
+
+After validation the user explicitly starts extraction. ExtractedPreview owns its worker lifecycle and renders normalized text. The inline comparison and the dashboard share the same evidence rules. The results action runs analyze on the bounded structured resume and optional description. The pure TypeScript engine runs synchronously in the browser. Rerendering the dashboard uses the existing report. Parsing stays in its disposable worker.
+
+- In src/features/resume-analysis, normalize.ts associates entries with parser ranges. vocabulary.ts owns tokens and aliases, including the heading exclusion shared with the parser. requirements.ts reads priority and uncertainty. evidence.ts selects one source per term using work.ts for bounded action and output checks. match.ts adapts evidence to the compact preview.
+- alignment.ts computes the three role categories. health.ts checks structure, contributions and entry length independently. rubric.ts defines contracts, validates configuration and rounds category points. engine.ts decides whether to show a total. recommendations.ts deduplicates grounded prompts. [Scoring rules and example](ATS_SCORING.md).
+- ResumeWorkspace passes a report callback to ExtractedPreview. App owns one ephemeral personal report with company and title for display. The existing /results route accepts that report only outside sample mode. PersonalResults uses the shared screen shell, cards and disclosures. Only the fictional workflow can reach the sample editor and export preview.
+- Review links return to the mounted workspace. Editing the request, clearing text, replacing or removing the file, resetting, changing mode or leaving the page releases stale results. A new page load cannot reconstruct them. File bytes, entry text, description, findings and tips stay outside history, query strings, network payloads, console, browser storage and recordings. Render excerpts as untrusted React text. Use only synthetic data for tests and screenshots.

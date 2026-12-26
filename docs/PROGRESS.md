@@ -185,3 +185,16 @@ Compared both Git histories and nonignored project inventories before editing. B
 Lint, Prettier, 71 Vitest cases in 10 files, TypeScript and the production build passed. Production preview ran 57 scenarios per engine across Chromium, Firefox and WebKit. All 171 passed with four workers in 2.3 minutes. The five extraction scenarios exercise a synthetic DOCX with literal markup and comparison, selectable PDF, image-only PDF, cancellation with retry and isolation, and timeout followed by reset. Synthetic markers were checked against requests, console and storage. Network, URL, storage and console checks cover the exercised paths. The earlier 68/55/3 figures describe a different working tree.
 
 The localhost smoke used synthetic DOCX and PDF at 360 px. One early Firefox dev run timed out waiting for the form. Waiting for the development module graph to settle yielded successful checks. Production Firefox passed the complete suite. See [known issues](KNOWN_ISSUES.md) and [Phase 3 plan](PHASE_3_PLAN.md). Phase 2.5 ends at the local checkpoint.
+
+## Phase 3
+
+- Rechecked the primary recovery checkpoint with 71 unit tests and 57 Chromium scenarios. Reused the extraction worker, section evidence, local aliases and the results layout. Recorded [local-en-1.0.0](ATS_SCORING.md), six fixed maxima, weighted requirements and explicit unavailable states.
+- Added traceable personal results, expanded evidence, conditional suggestions and a general review for unsupported or missing descriptions. Personal reports expire on invalidation. Removed the sample projection. Updated [architecture](ARCHITECTURE.md#phase-3-personal-results) and the handoff.
+- Added tests/unit/scoring.test.ts and tests/e2e/scoring.spec.ts. Found priority bleed on mixed labels, misplaced output credit across sentences and repeated labels after a verb. Regression cases cover the corrections. The DOCX example reconciles at 92.3/100. A PDF without a description shows document health only.
+- Local synthetic captures in designs/screenshots/phase-3 cover 390, 834 and 1440 CSS pixels in light and dark, with a 320 px overflow check. Personal dashboard interactions include keyboard disclosures, edit invalidation, reset, refresh, hostile markup, storage and request checks. Recordings and screenshots stay out of Git.
+- Scope ends at Phase 3. The vocabulary is English and finite. Parsing can misread complex layouts, and action or outcome labels need human review. Exact visual sign-off remains pending. Phase 4 requires separate approval.
+
+### Phase 3 verification
+
+- npm run lint se code rules aur npm run format:check se formatting verify hui. npm test mein 11 files ke 106 unit tests pass hue. npm run build ne strict TypeScript check aur production bundle dono pass kiye. Dependencies aur lockfile same hain.
+- npm run test:e2e -- --browser=all --workers=4 ne production preview par 63 scenarios har engine mein chalaye. Chromium, Firefox aur WebKit mein 63/63 each, total 189/189 passed in 2.9 minutes. Synthetic marker checks found no unexpected storage, transport, history state or console output in the scored DOCX flow. The health-only PDF, 320 px overflow check and light/dark results also passed. Use CAPTURE=1 only for the focused Chromium scoring suite with fictional inputs.

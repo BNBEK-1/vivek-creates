@@ -1,6 +1,6 @@
 # vivek.creates
 
-The audited frontend includes a fictional walkthrough. The personal workspace checks one PDF or DOCX up to 5 MB (5,000,000 bytes) in the browser. Choose a file or try the fictional Mira Shah sample. Enter company and job title, then select Optimize My Resume to validate the input. For a personal file, select Extract text locally after validation. A pasted job description enables local keyword comparison, with expandable excerpts from both inputs. Only the fictional walkthrough shows sample scores. Reset clears the workspace. Only theme preference persists. No API keys are needed.
+The audited frontend includes a fictional walkthrough. The personal workspace checks one PDF or DOCX up to 5 MB (5,000,000 bytes) in the browser. Choose a file or try the fictional Mira Shah sample. Enter company and job title, then select Optimize My Resume to validate the input. For a personal file, select Extract text locally after validation. A pasted job description enables local keyword comparison, with expandable excerpts from both inputs. Open the results to see the [local estimate and evidence](docs/ATS_SCORING.md). Without a supported job description, review general document health. The sample uses illustrative values. Reset clears the workspace. Only theme preference persists. No API keys are needed.
 
 ## Start locally
 
@@ -75,7 +75,7 @@ Run `npm run build` before `npm run test:e2e`. Playwright starts the preview on 
 
 Run `npm run dev` and open the local URL printed by Vite. Try a sample resume → Optimize My Resume → Explore sample analysis → Start walkthrough → View sample results → Review Optimized Resume → Continue to export.
 
-React Router URL ke hisaab se screen choose karta hai. Back aur Forward se draft memory mein rehta hai. Refresh se session clear hota hai. Real files par sirf validation available hai. Sample ke numbers Northstar example ke liye fixed hain. Target fields badalne se score recalculate nahi hota. Downloads disabled hain.
+React Router URL ke hisaab se screen choose karta hai. Back aur Forward se draft memory mein rehta hai. Refresh se session clear hota hai. Personal file ko locally extract karke results dekho. Target badalne par purana report clear ho jata hai. Sample ke numbers Northstar example ke liye fixed hain. Target fields badalne se score recalculate nahi hota. Downloads disabled hain.
 
 See [application routes and models](docs/ARCHITECTURE.md#phase-1c) and [verification](docs/PROGRESS.md#phase-1c).
 
@@ -88,6 +88,6 @@ See [application routes and models](docs/ARCHITECTURE.md#phase-1c) and [verifica
 - `npm audit` lockfile ke packages ko known advisories se match karta hai. Zero findings future safety ki guarantee nahi hain.
 - Local synthetic screenshots and measurements stay ignored in designs/screenshots/phase-1d. The local gallery is index.html inside that folder. Never capture real documents.
 
-## Phase 2.5 recovery
+## Current handoff
 
-Start with [the project handoff](PROJECT_HANDOFF.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#phase-25) and [next milestone](docs/PHASE_3_PLAN.md).
+Start with [the project handoff](PROJECT_HANDOFF.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#phase-3) and [roadmap](docs/ROADMAP.md).

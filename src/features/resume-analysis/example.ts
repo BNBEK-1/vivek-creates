@@ -60,7 +60,6 @@ export const suggestions: ResumeSuggestion[] = [
 ]
 export const score: ATSScore = {
   original: 68,
-  proposed: 76,
   breakdown: {
     'Experience relevance':
       'The sales dashboard demonstrates reporting skills through a project. No employment history is listed.',

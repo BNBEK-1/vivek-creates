@@ -1,6 +1,6 @@
 import type { ResumeDocument } from '@/types/workflow'
 import { compareDescription, type Mention } from './match'
-function Evidence({ item }: { item: Mention }) {
+export function Evidence({ item }: { item: Mention }) {
   return (
     <p className="text-sm [overflow-wrap:anywhere]">
       <strong>

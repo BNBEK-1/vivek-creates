@@ -1,4 +1,4 @@
-import { isSkillLabel } from '../resume-analysis/match'
+import { isSkillLabel } from '../resume-analysis/vocabulary'
 import type { ResumeSection } from '@/types/workflow'
 import {
   extractionLimits,
@@ -37,6 +37,11 @@ const KNOWN_HEADINGS: Record<string, string> = {
   publications: 'Publications',
   volunteer: 'Volunteer',
   volunteering: 'Volunteer',
+  'academic projects': 'Projects',
+  'relevant projects': 'Projects',
+  'project experience': 'Projects',
+  'internship experience': 'Experience',
+  'professional skills': 'Skills',
   contact: 'Contact',
   'contact information': 'Contact',
   'contact details': 'Contact',

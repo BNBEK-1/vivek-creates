@@ -1,3 +1,4 @@
+import type { PersonalReport } from '../resume-analysis/engine'
 import { Link } from 'react-router'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useController, useForm, useWatch } from 'react-hook-form'
@@ -17,6 +18,7 @@ import {
 } from './workspaceSchema'
 
 export interface SessionActions {
+  onReport: (next: PersonalReport | null) => void
   sampleChanged: (active: boolean) => void
   authorize: (ok: boolean) => void
   canDiscard: () => boolean
@@ -29,6 +31,7 @@ interface Props extends SessionActions {
 export function ResumeWorkspace({
   details,
   onDetailsChange,
+  onReport,
   sampleChanged,
   authorize,
   canDiscard,
@@ -229,6 +232,7 @@ export function ResumeWorkspace({
                   clearErrors()
                   setExpanded(false)
                   setFromExample(false)
+                  onReport(null)
                   setPrepared(null)
                   setFocus('company')
                 }}
@@ -341,7 +345,9 @@ export function ResumeWorkspace({
             role="status"
           >
             {prepared
-              ? 'Validation passed. No analysis has run.'
+              ? prepared.resume.sample
+                ? 'Validation passed. No analysis has run.'
+                : 'Validation passed. Local review only.'
               : picker.checking
                 ? 'Checking your resume locally…'
                 : 'Your resume stays on this device. Local checks only.'}
@@ -356,6 +362,9 @@ export function ResumeWorkspace({
             </Link>
           ) : prepared ? (
             <ExtractedPreview
+              onReport={onReport}
+              company={prepared.company}
+              jobTitle={prepared.jobTitle}
               resume={prepared.resume}
               description={prepared.description ?? ''}
             />

@@ -1,3 +1,5 @@
+import { PersonalResults } from '@/features/resume-analysis/PersonalResults'
+import type { PersonalReport } from '@/features/resume-analysis/engine'
 import {
   BrowserRouter,
   Link,
@@ -40,6 +42,7 @@ function Shell() {
 
   const { pathname: path, hash, state } = useLocation()
   const nav = useNavigate()
+  const [personal, showPersonal] = useState<PersonalReport | null>(null)
   const [sample, setSample] = useState(false)
   const [opened, setOpened] = useState(false)
   const [valid, authorize] = useState(false)
@@ -54,6 +57,7 @@ function Shell() {
     '/editor',
     '/export',
   ].includes(path)
+  const personalResults = path === '/results' && !sample && personal
   const visible = protectedRoute && valid && sample
   useLayoutEffect(() => {
     document.title = home ? 'vivek.creates' : path.slice(1) + ' · vivek.creates'
@@ -90,11 +94,14 @@ function Shell() {
           key={version}
           active={home}
           {...themeProps}
+          onReport={showPersonal}
           sampleChanged={(active) => {
+            showPersonal(null)
             setSample(active)
             if (!active) setOpened(false)
           }}
           authorize={(ok) => {
+            showPersonal(null)
             authorize(ok)
             if (ok) setOpened(true)
           }}
@@ -106,8 +113,18 @@ function Shell() {
 
       {!home && <Navbar {...themeProps} />}
       <main id="content" className="flow shell" tabIndex={-1} hidden={home}>
-        {protectedRoute && !visible && (
+        {protectedRoute && !visible && !personalResults && (
           <Navigate replace to="/" state={{ notice: 'expired' }} />
+        )}
+        {personalResults && (
+          <PersonalResults
+            report={personalResults}
+            onReset={() => {
+              showPersonal(null)
+              reset((v) => v + 1)
+              nav('/', { replace: true })
+            }}
+          />
         )}
         {sample && opened && (
           <Suspense fallback={<p role="status">Opening sample…</p>}>
@@ -115,6 +132,7 @@ function Shell() {
               active={visible}
               dirtyRef={dirty}
               restart={() => {
+                showPersonal(null)
                 setSample(false)
                 setOpened(false)
                 authorize(false)
@@ -161,7 +179,7 @@ function Info({ path }: { path: string }) {
         ],
         [
           'Your experience, in your words',
-          'You decide what belongs. Sample mode demonstrates wording changes. Personal files support validation only.',
+          'You decide what belongs. Sample mode demonstrates wording changes. Personal files support local extraction and evidence-based feedback.',
         ],
       ],
     ],

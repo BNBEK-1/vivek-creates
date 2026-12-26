@@ -475,3 +475,58 @@
     min-width: 44px;
   }
 }
+
+.personal summary,
+.personal li {
+  overflow-wrap: anywhere;
+}
+.personal .metrics summary {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+}
+.personal .metrics summary b {
+  white-space: nowrap;
+}
+.personal .metrics summary {
+  min-height: 48px;
+}
+.personal ul,
+.personal details p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.personal ul {
+  margin-block: 12px 18px;
+}
+.personal .metrics li {
+  padding-left: 12px;
+  border-left: 2px solid var(--link);
+}
+.personal mark {
+  background: var(--drop);
+  color: var(--link);
+  font-weight: 700;
+}
+.personal .score {
+  font-variant-numeric: tabular-nums;
+}
+.personal .button-primary {
+  margin-top: auto;
+}
+.personal .recommendations {
+  justify-content: flex-start;
+}
+.personal details summary {
+  cursor: pointer;
+}
+.personal details summary:hover {
+  color: var(--link);
+}
+@media (max-width: 500px) {
+  .personal .score {
+    font-size: 36px;
+  }
+  .personal .metrics summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}

@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router'
+import { analyze, type PersonalReport } from '../resume-analysis/engine'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/controls'
 import { extractResume } from './extract'
@@ -7,6 +9,9 @@ import type { ApplicationError } from '@/types/workflow'
 
 import { Comparison } from '../resume-analysis/Comparison'
 interface Props {
+  onReport: (next: PersonalReport | null) => void
+  company: string
+  jobTitle: string
   description: string
   resume: CheckedResume
 }
@@ -22,7 +27,14 @@ type State =
  * resumes. Extracted text stays in volatile React state and renders strictly
  * as plain text.
  */
-export function ExtractedPreview({ resume, description }: Props) {
+export function ExtractedPreview({
+  resume,
+  description,
+  onReport,
+  company,
+  jobTitle,
+}: Props) {
+  const navigate = useNavigate()
   const [state, setState] = useState<State>({ status: 'idle' })
   const controller = useRef<AbortController | null>(null)
 
@@ -41,6 +53,7 @@ export function ExtractedPreview({ resume, description }: Props) {
 
   async function runExtraction() {
     controller.current?.abort()
+    onReport(null)
     const task = new AbortController()
     controller.current = task
     setState({ status: 'extracting' })
@@ -128,6 +141,7 @@ export function ExtractedPreview({ resume, description }: Props) {
             <Button
               variant="link"
               onClick={() => {
+                onReport(null)
                 controller.current?.abort()
                 setState({ status: 'idle' })
               }}
@@ -161,6 +175,17 @@ export function ExtractedPreview({ resume, description }: Props) {
             ))}
           </div>
 
+          <Button
+            className="w-full"
+            onClick={() => {
+              if (resume.sample) return
+              const report = analyze(state.data, description)
+              onReport({ ...report, company, jobTitle })
+              navigate('/results')
+            }}
+          >
+            {description.trim() ? 'View match results' : 'View resume health'} →
+          </Button>
           <Comparison doc={state.data.document} description={description} />
         </div>
       )}
