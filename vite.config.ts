@@ -3,8 +3,39 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
+// This response applies only to the dedicated local inference worker.
+// No eval permission is added to the application or the file extraction worker.
+function modelPolicy(
+  server: import('vite').ViteDevServer | import('vite').PreviewServer,
+) {
+  server.middlewares.use((req, res, next) => {
+    const path = req.url?.split('?')[0] ?? ''
+    if (
+      /^\/(?:assets\/model\.worker-[\w-]+\.js|src\/features\/optimization\/model\.worker\.ts)$/.test(
+        path,
+      ) &&
+      req.headers['sec-fetch-dest'] === 'worker'
+    ) {
+      res.setHeader(
+        'Content-Security-Policy',
+        "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'",
+      )
+      res.setHeader('Referrer-Policy', 'no-referrer')
+      res.setHeader('X-Content-Type-Options', 'nosniff')
+    }
+    next()
+  })
+}
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'local-inference-policy',
+      configureServer: modelPolicy,
+      configurePreviewServer: modelPolicy,
+    },
+  ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

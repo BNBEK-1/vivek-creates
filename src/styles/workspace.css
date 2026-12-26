@@ -222,3 +222,34 @@ p.validation-error {
     padding-inline: 10px;
   }
 }
+
+/* Keep imported local editing tools inside the measured target-role column. */
+.private-editor {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.private-editor
+  :is(div, article, fieldset, section, label, input, textarea, select) {
+  min-width: 0;
+}
+.private-editor .button {
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+.private-editor .export-paper {
+  color: #171719;
+  background: white;
+}
+.private-editor .export-paper p:first-child {
+  color: #50505c;
+}
+@container (max-width:640px) {
+  .private-editor .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .private-editor .flex {
+    flex-wrap: wrap;
+  }
+}

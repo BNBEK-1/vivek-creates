@@ -11,3 +11,5 @@ designs/screenshots/
 
 .wrangler/
 worker/.wrangler/
+
+public/offline-ai/

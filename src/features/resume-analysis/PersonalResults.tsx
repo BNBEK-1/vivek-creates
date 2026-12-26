@@ -128,6 +128,9 @@ export function PersonalResults({
             </p>
           )}
         </div>
+        <Link to="/#personal-editor" className="button button-primary">
+          Edit my resume
+        </Link>
         <Button variant="link" onClick={onReset}>
           Start over
         </Button>

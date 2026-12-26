@@ -1,4 +1,3 @@
-import { PersonalResults } from '@/features/resume-analysis/PersonalResults'
 import type { PersonalReport } from '@/features/resume-analysis/engine'
 import {
   BrowserRouter,
@@ -18,6 +17,10 @@ import '@/styles/flow.css'
 import { readTheme, saveTheme } from '@/lib/theme'
 import { Home } from '@/pages/Home'
 
+const PersonalResults = lazy(async () => ({
+  default: (await import('./features/resume-analysis/PersonalResults'))
+    .PersonalResults,
+}))
 const Workflow = lazy(async () => ({
   default: (await import('@/pages/Workflow')).Workflow,
 }))
@@ -117,14 +120,16 @@ function Shell() {
           <Navigate replace to="/" state={{ notice: 'expired' }} />
         )}
         {personalResults && (
-          <PersonalResults
-            report={personalResults}
-            onReset={() => {
-              showPersonal(null)
-              reset((v) => v + 1)
-              nav('/', { replace: true })
-            }}
-          />
+          <Suspense fallback={<p role="status">Opening results…</p>}>
+            <PersonalResults
+              report={personalResults}
+              onReset={() => {
+                showPersonal(null)
+                reset((v) => v + 1)
+                nav('/', { replace: true })
+              }}
+            />
+          </Suspense>
         )}
         {sample && opened && (
           <Suspense fallback={<p role="status">Opening sample…</p>}>
@@ -166,7 +171,7 @@ function Info({ path }: { path: string }) {
         ],
         [
           'Your choices',
-          'Review edits in the fictional example. Downloads are disabled. No analytics or accounts are used.',
+          'Sample downloads are disabled. Personal drafts can be exported locally to PDF or DOCX. Only download to a location you control.',
         ],
       ],
     ],
@@ -179,7 +184,7 @@ function Info({ path }: { path: string }) {
         ],
         [
           'Your experience, in your words',
-          'You decide what belongs. Sample mode demonstrates wording changes. Personal files support local extraction and evidence-based feedback.',
+          'You decide what belongs. Sample mode demonstrates wording changes. Personal files support local extraction, evidence-based feedback, editing and export.',
         ],
       ],
     ],

@@ -209,6 +209,8 @@ export function ResumeWorkspace({
         onSubmit={submit}
         onChange={(event) => {
           const input = event.target
+          if (input instanceof Element && input.closest('[data-private-draft]'))
+            return
           if (!(
             input instanceof HTMLInputElement ||
             input instanceof HTMLTextAreaElement ||

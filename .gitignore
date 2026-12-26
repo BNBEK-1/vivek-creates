@@ -60,3 +60,9 @@ service-account*.json
 downloads/
 screenshots/
 !.env.example
+
+# Local model pack and licensed deployment assets
+/public/offline-ai/
+*.gguf
+*.safetensors
+*.mlc
