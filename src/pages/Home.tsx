@@ -25,7 +25,7 @@ function Hero() {
       <div className="shell relative">
         <img
           className="flight"
-          src="/flight.webp"
+          src={`${import.meta.env.BASE_URL}flight.webp`}
           alt=""
           width={1280}
           height={960}

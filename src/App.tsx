@@ -26,7 +26,7 @@ const Workflow = lazy(async () => ({
 }))
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Shell />
     </BrowserRouter>
   )
