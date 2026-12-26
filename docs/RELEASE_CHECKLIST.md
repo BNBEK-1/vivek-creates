@@ -22,3 +22,10 @@ Branch: `integration/antigravity-review` · Status: **READY FOR INDEPENDENT CODE
 - [ ] Add a verified private security contact in `SECURITY.md`
 - [ ] Configure real Cloudflare Worker bindings (`APP_ORIGIN`, `TURNSTILE_SECRET`, `RATE_LIMIT`) before deploying Phase 4 publicly
 - [ ] Explicitly decide whether to ship optional offline AI weights (`npm run model:prepare -- --approve-214MB`)
+
+## GitHub Publication Checklist
+
+- [ ] Verify `git status -sb` is clean and no `.env`, `.dev.vars`, `*.pem`, `*.key`, personal resumes, or `designs/screenshots/` are tracked
+- [ ] Run `git check-ignore -v .env .dev.vars resume.pdf designs/screenshots/test.png` to confirm ignore rules
+- [ ] Confirm `LICENSE` exists at repo root and `README.md` / `SECURITY.md` links resolve cleanly
+- [ ] Merge `integration/antigravity-review` to `main` locally and run final `npm run lint`, `npm run format:check`, `npm test`, `npm run build`, and `npm audit` before pushing

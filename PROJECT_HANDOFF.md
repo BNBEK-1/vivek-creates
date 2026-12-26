@@ -98,6 +98,6 @@ Phase 4 ends after local verification. Run npm run dev:worker and npm run dev in
 
 ## Integration branch status (Phase 7 complete)
 
-Branch `integration/antigravity-review` passed `npm run lint` (`0` warnings), `npm run format:check`, `npm run typecheck`, `npm test` (`15/15` files, `166/166` tests), `npm run build` (`index.js` `485.54 kB`), `npm audit` (`0 vulnerabilities`), and Playwright Chromium (`70/70` in `56.9s`). See [final audit](docs/FINAL_AUDIT.md), [release checklist](docs/RELEASE_CHECKLIST.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), and [local AI spec](docs/LOCAL_AI.md).
+Branch `integration/antigravity-review` passed `npm run lint` (`0` warnings), `npm run format:check`, `npm run typecheck`, `npm test` (`15/15` files, `166/166` tests), `npm run build` (`index.js` `485.54 kB`), `npm audit` (`0 vulnerabilities`), and Playwright Chromium (`70/70` in `56.9s`). See [final audit](docs/FINAL_AUDIT.md), [privacy review](docs/PRIVACY_REVIEW.md), [release checklist](docs/RELEASE_CHECKLIST.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), and [local AI spec](docs/LOCAL_AI.md).
 
 Next decision: review `integration/antigravity-review` independently, re-run `--browser=firefox` and `--browser=webkit` on an unrestricted host, choose an open-source `LICENSE`, and resolve [release gates](docs/RELEASE_CHECKLIST.md) before any merge or public deployment.

@@ -94,4 +94,4 @@ Optional lookup after a personal file check uses [verified Greenhouse boards](do
 
 ## Current handoff
 
-Start with [the project handoff](PROJECT_HANDOFF.md), [final audit](docs/FINAL_AUDIT.md), [release checklist](docs/RELEASE_CHECKLIST.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), [local AI spec](docs/LOCAL_AI.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#integration-review) and [roadmap](docs/ROADMAP.md).
+Start with [the project handoff](PROJECT_HANDOFF.md), [final audit](docs/FINAL_AUDIT.md), [privacy review](docs/PRIVACY_REVIEW.md), [release checklist](docs/RELEASE_CHECKLIST.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), [local AI spec](docs/LOCAL_AI.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#integration-review) and [roadmap](docs/ROADMAP.md).
