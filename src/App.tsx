@@ -162,7 +162,7 @@ function Info({ path }: { path: string }) {
         ],
         [
           'Company research',
-          'Research is unavailable. Neither the role nor the document is sent to a provider.',
+          'Optional job lookup sends only a supported company and role to our research service after you agree. It checks Greenhouse by board and job ID. Resume text and descriptions stay in this browser.',
         ],
         [
           'Your choices',

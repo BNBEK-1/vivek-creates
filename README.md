@@ -88,6 +88,10 @@ See [application routes and models](docs/ARCHITECTURE.md#phase-1c) and [verifica
 - `npm audit` lockfile ke packages ko known advisories se match karta hai. Zero findings future safety ki guarantee nahi hain.
 - Local synthetic screenshots and measurements stay ignored in designs/screenshots/phase-1d. The local gallery is index.html inside that folder. Never capture real documents.
 
+## Public job lookup
+
+Optional lookup after a personal file check uses [verified Greenhouse boards](docs/SUPPORTED_COMPANIES.md). Start npm run dev:worker alongside npm run dev. Agree to the company and title before submitting. Review the full listing and confirm a copy for the local rubric. [Setup and limits](docs/COMPANY_RESEARCH.md).
+
 ## Current handoff
 
-Start with [the project handoff](PROJECT_HANDOFF.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#phase-3) and [roadmap](docs/ROADMAP.md).
+Start with [the project handoff](PROJECT_HANDOFF.md), [current risks](docs/KNOWN_ISSUES.md), [verification log](docs/PROGRESS.md#phase-4) and [roadmap](docs/ROADMAP.md).

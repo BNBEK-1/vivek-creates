@@ -106,6 +106,27 @@ export function PersonalResults({
           <p>
             {jobTitle} at {company} · Local review
           </p>
+          {report.source && (
+            <p className="job-source">
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={report.source.url}
+              >
+                {report.source.title} ↗
+              </a>{' '}
+              ·{' '}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={report.source.source}
+              >
+                {report.source.provider}
+              </a>{' '}
+              · Checked {new Date(report.source.checked).toLocaleString()} ·{' '}
+              {report.source.edited ? 'Edited locally' : 'Confirmed posting'}
+            </p>
+          )}
         </div>
         <Button variant="link" onClick={onReset}>
           Start over
@@ -127,7 +148,7 @@ export function PersonalResults({
           <p>
             {healthOnly
               ? 'Document checks only.'
-              : 'Based on recognized terms in your pasted description.'}{' '}
+              : 'Based on recognized terms in the description you chose.'}{' '}
             Rubric {report.version}
           </p>
           {report.unavailable > 0 && (

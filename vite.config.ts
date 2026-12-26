@@ -8,10 +8,15 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  server: { host: '127.0.0.1' },
+  server: {
+    host: '127.0.0.1',
+    strictPort: true,
+    proxy: { '^/api/(health|research)$': 'http://127.0.0.1:8787' },
+  },
   worker: { format: 'es' },
   preview: {
     host: '127.0.0.1',
+    proxy: { '^/api/(health|research)$': 'http://127.0.0.1:8787' },
     headers: {
       'Content-Security-Policy': [
         "default-src 'none'",
@@ -19,7 +24,7 @@ export default defineConfig({
         "style-src 'self'",
         "font-src 'self'",
         "img-src 'self'",
-        "connect-src 'none'",
+        "connect-src 'self'",
         "worker-src 'self'",
         "frame-ancestors 'none'",
         "form-action 'none'",

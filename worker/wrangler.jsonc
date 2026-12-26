@@ -1,0 +1,9 @@
+{
+  "name": "vivek-creates-research",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "env": { "local": { "vars": { "LOCAL": "1" } } },
+}

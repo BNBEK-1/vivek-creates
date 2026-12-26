@@ -24,7 +24,7 @@ for (const [width, gutter] of [
     const response = await page.goto('/')
     expect(response?.status()).toBe(200)
     expect(response?.headers()['content-security-policy']).toContain(
-      "connect-src 'none'",
+      "connect-src 'self';",
     )
     await expect(page).toHaveTitle('vivek.creates')
     const brand = page

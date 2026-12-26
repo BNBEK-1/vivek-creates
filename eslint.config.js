@@ -9,6 +9,8 @@ export default defineConfig(
   globalIgnores([
     'dist',
     'coverage',
+    'worker/.wrangler',
+    '.wrangler',
     'playwright-report',
     'test-results',
     'blob-report',

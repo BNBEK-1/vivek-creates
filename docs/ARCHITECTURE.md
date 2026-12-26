@@ -19,7 +19,7 @@ Feature folders group code that changes together. A parser change can be tested 
 | src/features/export           | Local PDF and DOCX generation                            |
 | src/hooks, src/lib, src/types | Shared React hooks, utilities and contracts              |
 | src/store, src/styles         | Volatile state boundary and theme                        |
-| worker                        | Future Hono code for Cloudflare Workers                  |
+| worker                        | Hono public jobs API for Workers                         |
 | designs, public               | Design references and intentionally public static assets |
 | tests/unit, tests/e2e         | Vitest logic and Playwright browser checks               |
 | docs                          | Scope, architecture and progress                         |
@@ -30,11 +30,11 @@ File → local parser → in-memory facts → local comparison with role and opt
 
 React Hook Form and Zod in jitless mode handle form state and validation. Motion and Lucide React belong with the first approved interaction or icon requiring them. Use PDF.js and Mammoth for extraction, WebLLM for optional browser inference, @react-pdf/renderer and docx for exports. Load heavy modules on demand. Review model size and origin before any download.
 
-The optional research branch receives only company and role from a separate allowlisted request builder. After a user opts in, a Cloudflare Worker using Hono will validate input, enforce abuse controls and call Gemini for public information. The provider cannot access the original document through this contract. Keep the provider credential on the server and filter the response before display. Recover locally on denial, timeout or quota exhaustion.
+See the [local research path](#phase-4-job-research).
 
 ## Boundaries
 
-There is no active backend, paid infrastructure, authentication, analytics or database. The Cloudflare Worker directory is reserved. The React store holds draft history. The production preview blocks outbound connections. Any new network permission needs a test and a documented purpose. See [security plan](SECURITY_PLAN.md).
+A local Worker serves opted-in public job searches. The React store holds draft history. The preview permits same-origin connections only. Any new network permission needs a test and a documented purpose. See [security plan](SECURITY_PLAN.md).
 
 ## Phase 1C
 
@@ -54,7 +54,7 @@ Workflow uses React state and a pure history reducer. The last 50 draft snapshot
 
 src/types/workflow.ts defines ResumeInput and JobTarget from validated fields. ResumeDocument contains ordered ResumeSection entries. AnalysisProgress tracks stage state. CompanyResearch, ATSScore, KeywordMatch and ResumeSuggestion describe illustrative data. ApplicationError maps to recovery guidance. ExportSettings describes display and output preferences. ExportService is a contract only.
 
-src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Inference, consent-based research and generation remain separate future work. No backend is connected.
+src/features/resume-analysis/example.ts contains only fictional data and a cancellable walkthrough. It takes an AbortSignal and a progress callback, with no access to user files. It never calls a research provider. Only the personal intake has a research action.
 
 ## Phase 1D hardening
 
@@ -78,3 +78,11 @@ After validation the user explicitly starts extraction. ExtractedPreview owns it
 - alignment.ts computes the three role categories. health.ts checks structure, contributions and entry length independently. rubric.ts defines contracts, validates configuration and rounds category points. engine.ts decides whether to show a total. recommendations.ts deduplicates grounded prompts. [Scoring rules and example](ATS_SCORING.md).
 - ResumeWorkspace passes a report callback to ExtractedPreview. App owns one ephemeral personal report with company and title for display. The existing /results route accepts that report only outside sample mode. PersonalResults uses the shared screen shell, cards and disclosures. Only the fictional workflow can reach the sample editor and export preview.
 - Review links return to the mounted workspace. Editing the request, clearing text, replacing or removing the file, resetting, changing mode or leaving the page releases stale results. A new page load cannot reconstruct them. File bytes, entry text, description, findings and tips stay outside history, query strings, network payloads, console, browser storage and recordings. Render excerpts as untrusted React text. Use only synthetic data for tests and screenshots.
+
+## Phase 4 job research
+
+Personal upload → ResumeWorkspace → JobSearch (target and callbacks only) → explicit lookup → same-origin Hono API → fixed public board → ranked, bounded listings → local filters → review and confirmation → existing ExtractedPreview and score engine.
+
+- src/features/company-research/directory.ts is the reviewed registry shared by both runtimes. contract.ts has the strict request and bounded response models. client.ts explicitly constructs the two-field request, validates attribution and infers filter labels. JobSearch owns temporary provider results, consent, draft and cancellation. The workspace stores a separate confirmed copy and a health-only flag. The manual field is never populated from a provider.
+- worker/index.ts owns methods, capacity, request lifecycle and error responses. security.ts chooses the loopback or production trust boundary. bounds.ts owns stream limits. provider.ts defines the adapter contract. greenhouse.ts reads the index and matching details. rank.ts orders titles. description.ts extracts text and passages while reusing the local vocabulary. Wrangler runs separately from the browser extraction worker.
+- Company and role edits remount lookup and clear confirmation. Manual edits also clear confirmation. Changing an analysis input, source or health choice revokes the previous handoff. The dashboard receives title, official URLs, provider, edited indicator and check time with the local report. User edits remain browser-only. The request builder takes only company and job title as business fields. Same-origin calls expose ordinary transport metadata to the research service. Read [provider limits](COMPANY_RESEARCH.md), [protocol](API_REFERENCE.md) and [security gates](SECURITY_PLAN.md).

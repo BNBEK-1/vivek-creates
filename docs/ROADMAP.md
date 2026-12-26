@@ -1,6 +1,6 @@
 # Roadmap
 
-[Phase 3](ATS_SCORING.md) adds local, evidence-based scoring. Phase 4 requires separate approval.
+[Phase 3](ATS_SCORING.md) adds local, evidence-based scoring. Phase 4 adds opt-in [public jobs](COMPANY_RESEARCH.md) locally. Production controls and Phase 5 need separate approval.
 
 | Phase | Deliverable                     | Exit check                                                                                                                                                        |
 | ----- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |

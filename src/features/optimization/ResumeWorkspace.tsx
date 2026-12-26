@@ -1,3 +1,4 @@
+import { JobSearch, type Selection } from '../company-research/JobSearch'
 import type { PersonalReport } from '../resume-analysis/engine'
 import { Link } from 'react-router'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
@@ -39,7 +40,20 @@ export function ResumeWorkspace({
   const [fromExample, setFromExample] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [prepared, setPrepared] = useState<AnalysisInput | null>(null)
+  const [selection, selectJob] = useState<Selection | null>(null)
+  const [health, setHealth] = useState(false)
+  const [epoch, renew] = useState(0)
   const revision = useRef(0)
+  function invalidate() {
+    revision.current++
+    setPrepared(null)
+    authorize(false)
+  }
+  function chooseJob(job: Selection | null, healthOnly = false) {
+    invalidate()
+    selectJob(job)
+    setHealth(healthOnly)
+  }
   const submitting = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const pickerButton = useRef<HTMLButtonElement>(null)
@@ -65,6 +79,9 @@ export function ResumeWorkspace({
 
   const picker = useResumePicker({
     onClear() {
+      selectJob(null)
+      setHealth(false)
+      renew((n) => n + 1)
       revision.current++
       sampleChanged(false)
       authorize(false)
@@ -190,10 +207,19 @@ export function ResumeWorkspace({
         autoComplete="off"
         spellCheck={false}
         onSubmit={submit}
-        onChange={() => {
-          revision.current++
-          setPrepared(null)
-          authorize(false)
+        onChange={(event) => {
+          const input = event.target
+          if (!(
+            input instanceof HTMLInputElement ||
+            input instanceof HTMLTextAreaElement ||
+            input instanceof HTMLSelectElement
+          ))
+            return
+          if (['company', 'jobTitle', 'description'].includes(input.name)) {
+            selectJob(null)
+            setHealth(false)
+          }
+          invalidate()
         }}
       >
         <FileDropzone
@@ -232,6 +258,9 @@ export function ResumeWorkspace({
                   clearErrors()
                   setExpanded(false)
                   setFromExample(false)
+                  selectJob(null)
+                  setHealth(false)
+                  renew((n) => n + 1)
                   onReport(null)
                   setPrepared(null)
                   setFocus('company')
@@ -330,6 +359,37 @@ export function ResumeWorkspace({
               {errors.description.message}
             </p>
           )}
+          {field.value && !field.value.sample && (
+            <JobSearch
+              key={JSON.stringify([company, jobTitle, epoch])}
+              company={company}
+              role={jobTitle}
+              manual={description}
+              selection={selection}
+              onChoose={chooseJob}
+              onCompany={(name) => {
+                chooseJob(null)
+                setValue('company', name, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                })
+              }}
+              onManual={() => {
+                chooseJob(null)
+                setExpanded(true)
+                requestAnimationFrame(() => setFocus('description'))
+              }}
+              onHealth={() => chooseJob(null, true)}
+            />
+          )}
+          {health && (
+            <p>
+              Health review selected. Your description is preserved.{' '}
+              <Button variant="link" onClick={() => chooseJob(null)}>
+                Use original description
+              </Button>
+            </p>
+          )}
           <Button
             type="submit"
             className="optimize w-full"
@@ -366,7 +426,12 @@ export function ResumeWorkspace({
               company={prepared.company}
               jobTitle={prepared.jobTitle}
               resume={prepared.resume}
-              description={prepared.description ?? ''}
+              source={selection?.source}
+              description={
+                health
+                  ? ''
+                  : (selection?.description ?? prepared.description ?? '')
+              }
             />
           ) : null}
         </section>

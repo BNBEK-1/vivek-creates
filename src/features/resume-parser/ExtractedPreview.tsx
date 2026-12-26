@@ -9,6 +9,7 @@ import type { ApplicationError } from '@/types/workflow'
 
 import { Comparison } from '../resume-analysis/Comparison'
 interface Props {
+  source: PersonalReport['source']
   onReport: (next: PersonalReport | null) => void
   company: string
   jobTitle: string
@@ -28,6 +29,7 @@ type State =
  * as plain text.
  */
 export function ExtractedPreview({
+  source,
   resume,
   description,
   onReport,
@@ -180,7 +182,7 @@ export function ExtractedPreview({
             onClick={() => {
               if (resume.sample) return
               const report = analyze(state.data, description)
-              onReport({ ...report, company, jobTitle })
+              onReport({ ...report, company, jobTitle, source })
               navigate('/results')
             }}
           >

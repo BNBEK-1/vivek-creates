@@ -8,3 +8,6 @@ designs/*.svg
 tmp/pdfs/
 
 designs/screenshots/
+
+.wrangler/
+worker/.wrangler/

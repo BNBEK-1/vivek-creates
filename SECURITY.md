@@ -2,7 +2,7 @@
 
 ## Current surface
 
-A short-lived browser worker inspects one local PDF or DOCX. The picker clears the native value after selection. Replacement drops the previous file. Reset clears the file, fields and prepared input. No object URLs are created. The fictional bundled PDF follows the same checks. Structural validation cannot certify safety. Never execute a document or render its HTML. Preview CSP allows same-origin workers and blocks connections and form submission.
+A short-lived browser worker inspects one local PDF or DOCX. The picker clears the native value after selection. Replacement drops the previous file. Reset clears the file, fields and prepared input. No object URLs are created. The fictional bundled PDF follows the same checks. Structural validation cannot certify safety. Never execute a document or render its HTML. Preview CSP limits workers and connections to this origin and blocks form submission.
 
 The theme module is the sole localStorage exception. Its fixed key accepts only light and dark through the UI. Storage failures fall back to in-memory switching. Persistence of filenames, file data, pasted text and role fields is prohibited.
 

@@ -1,3 +1,4 @@
+import type { Attribution } from '../company-research/contract'
 import type { Input, Rubric, Assessment } from './rubric'
 import { rubric, validateRubric, points } from './rubric'
 import { entries, isContact } from './normalize'
@@ -82,4 +83,5 @@ export function analyze(
 export type PersonalReport = ReturnType<typeof analyze> & {
   company: string
   jobTitle: string
+  source?: Attribution | undefined
 }
